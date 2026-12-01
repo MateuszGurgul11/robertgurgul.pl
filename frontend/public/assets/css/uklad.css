@@ -328,3 +328,17 @@ html:not(.rg-start) .noise { background-image: none; }
 
 /* Kontrast linków menu na ciemnym pasku */
 .reference-header.reference-header { --nav-muted: #a8ad9f; }
+
+/* Telefon i tablet: cele dotyku min. 44 px. Przyciski rosną, a małe linki dostają niewidoczny, większy obszar kliknięcia. */
+@media (max-width: 991px) {
+  .btn { height: auto; min-height: 44px; }
+  .btn-ico { width: 44px; height: 44px; }
+  .tab { height: 44px; border-radius: 22px; }
+  a.nav-item, .btn-close, .text-link { position: relative; }
+  a.nav-item::before, .btn-close::before, .text-link::before { content: ""; position: absolute; inset: -10px -6px; }
+}
+
+/* Tablet: „ROBERT GURGUL” w O mnie mieści się w szerokości ekranu (na telefonie robi to reguła wyżej) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .rg-about .about-s_title .h1, .rg-about .about-s_title h2 { font-size: min(var(--_fonts---h1--size), 22vw); }
+}
